@@ -46,3 +46,16 @@ async def complete(messages, definitions, request, execute):
                 encoded = '{"error":"Tool result exceeds size limit"}'
             messages.append({"role": "tool", "tool_call_id": call_id, "content": encoded})
     raise RuntimeError("HA tool call limit exceeded")
+
+
+async def stream_tool_result(chat_log, agent_id, tool_input):
+    """Use HA's delta stream so Assist receives the tool result live."""
+    async def deltas():
+        yield {"role": "assistant"}
+        yield {"tool_calls": [tool_input]}
+
+    return [
+        content
+        async for content in chat_log.async_add_delta_content_stream(agent_id, deltas())
+        if content.role == "tool_result"
+    ]

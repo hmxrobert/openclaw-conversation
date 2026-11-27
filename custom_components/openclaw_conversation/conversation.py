@@ -42,7 +42,7 @@ from .const import (
     DEFAULT_TIMEOUT,
 )
 
-from .tool_loop import complete
+from .tool_loop import complete, stream_tool_result
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -233,9 +233,7 @@ class OpenClawConversationAgent(conversation.AbstractConversationAgent):
             except (probatio.Invalid, vol.Invalid, ValueError, TypeError):
                 return {"error": "Tool arguments failed the HA schema"}
             tool_input = llm.ToolInput(tool_name=name, tool_args=args, id=call_id)
-            assistant = AssistantContent(agent_id=agent_id, tool_calls=[tool_input])
-            results = [result async for result in
-                       chat_log.async_add_assistant_content(assistant)]
+            results = await stream_tool_result(chat_log, agent_id, tool_input)
             if len(results) != 1:
                 raise RuntimeError("HA tool returned no result")
             return results[0].result.data

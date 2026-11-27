@@ -45,3 +45,18 @@ class ToolLoopTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(await module.complete([], self.definitions,
             AsyncMock(return_value={"content": "こんにちは"}), execute), "こんにちは")
         execute.assert_not_awaited()
+
+    async def test_uses_native_delta_stream(self):
+        from types import SimpleNamespace
+        result = SimpleNamespace(role="tool_result")
+        test = self
+
+        class ChatLog:
+            async def async_add_delta_content_stream(self, agent, stream):
+                test.assertEqual(agent, "agent")
+                test.assertEqual([x async for x in stream],
+                                 [{"role": "assistant"}, {"tool_calls": ["input"]}])
+                yield SimpleNamespace(role="assistant")
+                yield result
+
+        self.assertEqual(await module.stream_tool_result(ChatLog(), "agent", "input"), [result])
