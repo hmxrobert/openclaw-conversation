@@ -39,7 +39,9 @@
           "model": "Modèle",
           "timeout": "Timeout (secondes, 0 = illimité)",
           "system_prompt": "Prompt système",
-          "strip_emoji": "Supprimer les emojis des réponses"
+          "strip_emoji": "Supprimer les emojis des réponses",
+          "voice_tools": "Use installed Voice Satellite LLM Tools",
+          "session_key": "OpenClaw session key (optional)"
         },
         "data_description": {
           "timeout": "Mettre à 0 pour désactiver le timeout (recommandé pour les requêtes longues)"

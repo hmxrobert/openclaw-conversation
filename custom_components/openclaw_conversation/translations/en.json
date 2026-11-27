@@ -39,7 +39,9 @@
           "model": "Model",
           "timeout": "Timeout (seconds, 0 = no limit)",
           "system_prompt": "System prompt",
-          "strip_emoji": "Strip emojis from responses"
+          "strip_emoji": "Strip emojis from responses",
+          "voice_tools": "Use installed Voice Satellite LLM Tools",
+          "session_key": "OpenClaw session key (optional)"
         },
         "data_description": {
           "timeout": "Set to 0 to disable the response timeout (recommended for long-running requests)"

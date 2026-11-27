@@ -1,12 +1,20 @@
 {
   "domain": "openclaw_conversation",
   "name": "OpenClaw Conversation",
-  "codeowners": ["@nicoglg"],
+  "codeowners": [
+    "@nicoglg"
+  ],
   "config_flow": true,
-  "dependencies": ["conversation"],
-  "documentation": "https://github.com/nicoglg/openclaw-conversation",
+  "dependencies": [
+    "conversation"
+  ],
+  "documentation": "https://github.com/hmxrobert/openclaw-conversation",
   "integration_type": "service",
   "iot_class": "cloud_polling",
-  "requirements": ["aiohttp>=3.8.0"],
-  "version": "0.4.2"
+  "requirements": [
+    "aiohttp>=3.8.0",
+    "voluptuous-openapi==0.4.1"
+  ],
+  "version": "0.4.2+ha.tools.1",
+  "issue_tracker": "https://github.com/hmxrobert/openclaw-conversation/issues"
 }

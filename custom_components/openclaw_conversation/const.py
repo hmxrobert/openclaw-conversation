@@ -18,3 +18,13 @@ DEFAULT_SYSTEM_PROMPT = (
     "(1-3 sentences max). Do not use markdown, lists, or formatting. "
     "Speak naturally as if talking to someone."
 )
+
+CONF_SESSION_KEY = "session_key"
+DEFAULT_SESSION_KEY = ""
+CONF_VOICE_TOOLS = "voice_tools"
+VOICE_TOOL_PREFIX = "voice_satellite_llm_tools_"
+VOICE_TOOL_APIS = frozenset(
+    VOICE_TOOL_PREFIX + suffix
+    for suffix in ("wikipedia", "weather", "web_search", "image_search",
+                   "video_search", "entity_card", "financial")
+)

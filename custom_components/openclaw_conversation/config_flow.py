@@ -17,6 +17,9 @@ from .const import (
     CONF_STRIP_EMOJI,
     CONF_SYSTEM_PROMPT,
     CONF_TIMEOUT,
+    CONF_SESSION_KEY,
+    DEFAULT_SESSION_KEY,
+    CONF_VOICE_TOOLS,
     DEFAULT_BASE_URL,
     DEFAULT_MODEL,
     DEFAULT_STRIP_EMOJI,
@@ -60,7 +63,7 @@ class OpenClawConversationConfigFlow(
         config_entry: config_entries.ConfigEntry,
     ) -> OpenClawOptionsFlowHandler:
         """Get the options flow handler."""
-        return OpenClawOptionsFlowHandler(config_entry)
+        return OpenClawOptionsFlowHandler()
 
     async def async_step_user(self, user_input=None):
         """Handle the initial step."""
@@ -199,10 +202,6 @@ class OpenClawConversationConfigFlow(
 class OpenClawOptionsFlowHandler(config_entries.OptionsFlow):
     """Handle options for OpenClaw Conversation."""
 
-    def __init__(self, config_entry: config_entries.ConfigEntry) -> None:
-        """Initialize options flow."""
-        self.config_entry = config_entry
-
     async def async_step_init(self, user_input=None):
         """Manage the options."""
         if user_input is not None:
@@ -237,6 +236,17 @@ class OpenClawOptionsFlowHandler(config_entries.OptionsFlow):
                             self.config_entry.data.get(
                                 CONF_SYSTEM_PROMPT, DEFAULT_SYSTEM_PROMPT
                             ),
+                        ),
+                    ): str,
+                    vol.Optional(
+                        CONF_VOICE_TOOLS,
+                        default=self.config_entry.options.get(CONF_VOICE_TOOLS, False),
+                    ): bool,
+                    vol.Optional(
+                        CONF_SESSION_KEY,
+                        default=self.config_entry.options.get(
+                            CONF_SESSION_KEY,
+                            self.config_entry.data.get(CONF_SESSION_KEY, DEFAULT_SESSION_KEY),
                         ),
                     ): str,
                     vol.Optional(

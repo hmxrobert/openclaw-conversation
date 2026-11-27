@@ -182,3 +182,25 @@ Like it? Found it useful?
 ## License
 
 MIT
+
+## Voice Satellite LLM Tools (fork)
+
+This experimental fork requires Home Assistant 2026.11.3 or newer and an
+OpenClaw Gateway that supports client function tools on `/v1/chat/completions`.
+
+Add [this fork](https://github.com/hmxrobert/openclaw-conversation) to HACS as a
+custom **Integration** repository. It uses the upstream integration domain, so
+install it **in place of**, not alongside, upstream OpenClaw Conversation.
+Back up your HA configuration first and keep existing integration entries.
+Restart HA after installation. Under the existing OpenClaw Conversation
+entry's **Configure** options, enable **Use installed Voice Satellite LLM
+Tools**. The option is off by default, per entry. Existing configured session
+keys are preserved. If a local weather automation handles the phrase before
+the agent, disable it during the tool test or test with Wikipedia instead.
+
+Only the installed Voice Satellite providers are advertised, not arbitrary HA
+services or every registered Home Assistant tool. Search-provider credentials
+remain in HA; the voice query and tool outputs are sent to your OpenClaw
+Gateway for answer generation. Calls have per-turn limits and unknown or
+repeated calls are rejected. Tool results are recorded in the HA conversation
+chat log. Voice Satellite card rendering has not yet been verified on a device.
