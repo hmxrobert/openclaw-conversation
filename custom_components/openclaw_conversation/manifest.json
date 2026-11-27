@@ -15,6 +15,6 @@
     "aiohttp>=3.8.0",
     "voluptuous-openapi==0.4.1"
   ],
-  "version": "0.4.2+ha.tools.2",
+  "version": "0.4.3",
   "issue_tracker": "https://github.com/hmxrobert/openclaw-conversation/issues"
 }
